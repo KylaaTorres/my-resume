@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>My Resume</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="navbar">
+    <div class="left">𐙚 Kyla Torres</div>
+    <div class="right">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+
+  <section class="hero">
+    <div class="hero-text">
+      <h1>Hi! I’m Kyla Torres,<br />a Curious and Creative Student.</h1>
+      <p>I enjoy exploring new ideas and growing both personally and professionally. I’m passionate about creativity, technology, and continuous learning.</p>
+      <div class="hero-buttons">
+        <a href="#contact"><button class="btn-primary">Contact Me! ♡</button></a>
+      </div>
+    </div>
+    <div class="hero-image">
+      <img src="1x1.jpg" alt="Profile Image" />
+    </div>
+  </section>
+
+  <section id="about">
+    <h2>About Me</h2>
+    <p>
+      I'm a student who enjoys learning new things and working on creative projects. I'm curious, motivated, and always looking for ways to improve my skills and try something new.
+    </p>
+  </section>
+
+  <section id="skills">
+    <h2>Soft Skills</h2>
+    <div class="skills-grid">
+      <div class="skill-item">Time Management</div>
+      <div class="skill-item">Teamwork</div>
+      <div class="skill-item">Communication</div>
+      <div class="skill-item">Active Listening</div>
+      <div class="skill-item">Adaptability</div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <h2>Technical Skills</h2>
+    <div class="skills-grid">
+      <div class="skill-item">Programming Languages (HTML, JavaScript, Python)</div>
+      <div class="skill-item">MS Office (Word, Excel, PowerPoint)</div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <h2>Projects & Experience</h2>
+    <div class="projects-list">
+      <div class="project-card">
+        <div class="project-inner">
+          <div class="project-front">
+            Game System
+          </div>
+          <div class="project-back">
+            Designed and developed a simple game. Learned basic game logic, user interaction, and interface design.
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-inner">
+          <div class="project-front">
+            To-Do List in Python
+          </div>
+          <div class="project-back">
+            Created a to-do list that saves tasks and marks them as complete. Learned about arrays, events, and local storage.
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-inner">
+          <div class="project-front">
+            Designs
+          </div>
+          <div class="project-back">
+            Designed projects for school using Canva, Photoshop, and Figma. Focusing on layout, colors, and messaging.
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-inner">
+          <div class="project-front">
+            Student Budget Tracker App
+          </div>
+          <div class="project-back">
+           Developed a mobile application using Flutter to help students manage their monthly expenses.
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-inner">
+          <div class="project-front">
+            Personal Portfolio Website
+          </div>
+          <div class="project-back">
+            Built using HTML to showcase my skills and background.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2>Contact Me</h2>
+    <form id="contact-form">
+      <input type="email" id="email" placeholder="Your Email" required />
+      <textarea id="message" rows="4" placeholder="Your Message" required></textarea>
+      <button type="submit">Send Message</button>
+    </form>
+
+    <h2 style="margin-top: 40px;">Leave a Comment</h2>
+    <form id="comment-form" onsubmit="handleComment(event)">
+      <input type="text" id="comment-name" placeholder="Your Name" required />
+      <textarea id="comment-text" rows="3" placeholder="Your Comment" required></textarea>
+      <button type="submit">Submit Comment</button>
+    </form>
+
+    <div id="comments-display"></div>
+  </section>
+
+  <section style="text-align:center; padding:40px 20px;">
+    <a class="download" href="resume.pdf" download>Download Resume</a>
+  </section>
+
+  <footer>
+    &copy; 2025 Developed by Kyla Torres. All rights reserved.
+  </footer>
+
+  <script>
+    
+    document.getElementById('contact-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      alert('Thanks! I’ll get back to you soon.𝜗ৎ');
+      this.reset();
+    });
+
+    
+    function handleComment(event) {
+      event.preventDefault();
+
+      const name = document.getElementById('comment-name').value.trim();
+      const text = document.getElementById('comment-text').value.trim();
+
+      if (!name || !text) {
+        alert('Please enter both your name and a comment.');
+        return;
+      }
+
+      const commentBox = document.createElement('div');
+      commentBox.className = 'comment-box';
+      commentBox.innerHTML = `<strong>${name}:</strong><p>${text}</p>`;
+
+      document.getElementById('comments-display').appendChild(commentBox);
+
+      
+      document.getElementById('comment-name').value = '';
+      document.getElementById('comment-text').value = '';
+    }
+  </script>
+
+</body>
+</html>
